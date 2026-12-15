@@ -7,7 +7,7 @@
     <description><![CDATA[SendRec integration provides link previews, Smart Picker, and unified search for your self-hosted SendRec instance within Nextcloud.
 
 Configure your SendRec instance URL in the admin settings and get rich link previews when SendRec watch URLs are pasted in Talk, Text, or Deck.]]></description>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <licence>agpl</licence>
     <author mail="alex@sendrec.eu">SendRec</author>
     <namespace>IntegrationSendrec</namespace>
