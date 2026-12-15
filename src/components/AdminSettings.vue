@@ -15,20 +15,9 @@
 				:placeholder="t('integration_sendrec', 'https://videos.example.com')"
 				@input="onSave">
 		</div>
-		<div class="field">
-			<label for="sendrec-api-key">
-				{{ t('integration_sendrec', 'API key') }}
-			</label>
-			<input
-				id="sendrec-api-key"
-				v-model="apiKey"
-				type="password"
-				:placeholder="t('integration_sendrec', 'sr_…')"
-				@input="onSave">
-			<p class="settings-hint">
-				{{ t('integration_sendrec', 'Generate an API key in your SendRec instance under Settings > API Keys.') }}
-			</p>
-		</div>
+		<p class="settings-hint">
+			{{ t('integration_sendrec', 'Each user connects their own API key in Personal settings > Connected accounts.') }}
+		</p>
 	</div>
 </template>
 
@@ -49,7 +38,6 @@ export default {
 	data() {
 		return {
 			instanceUrl: this.initialState.instance_url || '',
-			apiKey: this.initialState.api_key || '',
 			saveTimeout: null,
 		}
 	},
@@ -64,7 +52,6 @@ export default {
 			try {
 				await axios.put(generateUrl('/apps/integration_sendrec/admin-config'), {
 					instanceUrl: this.instanceUrl,
-					apiKey: this.apiKey,
 				})
 				showSuccess(this.t('integration_sendrec', 'SendRec settings saved'))
 			} catch {

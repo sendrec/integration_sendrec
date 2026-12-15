@@ -35,7 +35,7 @@ class SendRecSearchProvider implements IProvider {
     }
 
     public function search(IUser $user, ISearchQuery $query): SearchResult {
-        $videos = $this->apiService->searchVideos($query->getTerm());
+        $videos = $this->apiService->searchVideos($user->getUID(), $query->getTerm());
         $iconUrl = $this->urlGenerator->getAbsoluteURL(
             $this->urlGenerator->imagePath(Application::APP_ID, 'sendrec.svg')
         );
